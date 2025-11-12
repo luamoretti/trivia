@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¿Qué tan adulto sos?</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Jost, sans-serif;
+            background-image: url('img/fondo.png');
+            background-size: cover;
+            background-position: center;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        button, input, select {
+            font-family: inherit;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1000px;
+            width: 100%;
+            padding: 40px;
+            animation: fadeIn 0.5s ease-in;
+            position: relative;
+            z-index: 1;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeOut {
+            from {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            to {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        @keyframes fadeInPlace {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOutPlace {
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
+        }
+
+        .fade-out {
+            animation: fadeOut 0.3s ease-out forwards;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease-in forwards;
+        }
+
+        .fade-out-place {
+            animation: fadeOutPlace 0.2s ease-out forwards;
+        }
+
+        .fade-in-place {
+            animation: fadeInPlace 0.3s ease-in forwards;
+        }
+
+        h1 {
+            color: #667eea;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        h2 {
+
+            color: #000000;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+
+        h3 {
+            color: #2c2c2c;
+            font-size: 1rem;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+
+        .intro {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .question-container {
+            margin-bottom: 30px;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .question-content {
+            flex: 1;
+        }
+
+        .question-image {
+            width: 400px;
+            height: auto;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .question-number {
+            color: #764ba2;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+        }
+
+        .question {
+            color: #333;
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            padding: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-color: #667eea;
+            color: white;
+        }
+
+        .option-letter {
+            background: white;
+            color: #667eea;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+
+        .option.selected .option-letter {
+            background: white;
+            color: #764ba2;
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1rem;
+            line-height: 1.4;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .result-container {
+            text-align: center;
+        }
+
+        .result-emoji {
+            font-size: 5rem;
+            margin-bottom: 20px;
+            animation: popIn 0.5s ease-out;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+
+            50% {
+                transform: scale(1.2);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .result-title {
+            color: #667eea;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .result-description {
+            color: #555;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .progress-bar {
+            background: #e9ecef;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s ease;
+            border-radius: 10px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Estilos del confeti */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #f0f;
+            animation: confetti-fall linear forwards;
+        }
+
+        @keyframes confetti-fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Botón de reinicio flotante */
+        .restart-button {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+
+        .restart-button:hover {
+            transform: scale(1.1) rotate(180deg);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        @media (max-width: 800px) {
+            .question-image {
+                display: none;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .intro {
+                font-size: 1rem;
+            }
+
+            .question {
+                font-size: 1.1rem;
+            }
+
+            .restart-button {
+                width: 50px;
+                height: 50px;
+                bottom: 20px;
+                right: 20px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <button class="restart-button" onclick="restartTrivia()" title="Reiniciar cuestionario">↻</button>
+
+    <div class="container">
+        <div id="startScreen">
+            <h1>¿QUÉ TAN ADULTO SOS?</h1>
+            <h2 class="intro"> Descubrí en qué etapa estás: <br> <strong>ETERNO NIÑO</strong> - <strong>CASI
+                    ADULTO</strong> - <strong>MODO MADURO</strong>. <br></h2>
+            <h3>¿Todavía con la magia de la niñez, en plena juventud, o abrazando la madurez con calma? <br> Al final
+                vas a conocer tu resultado, según tus respuestas.</h3>
+            <div style="display:flex;justify-content: center;align-items: center;">
+                <button onclick="startTrivia()">Comenzar</button>
+            </div>
+        </div>
+
+        <div id="triviaScreen" class="hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+
+            <div class="question-container">
+                <div class="question-content">
+                    <div class="question-number" id="questionNumber"></div>
+                    <div class="question" id="questionText"></div>
+                    <div class="options" id="optionsContainer"></div>
+                </div>
+                <img id="questionImage" class="question-image" src="" alt="Imagen de la pregunta">
+            </div>
+        </div>
+
+        <div id="resultScreen" class="hidden">
+            <div class="result-container">
+                <div class="result-emoji" id="resultEmoji"></div>
+                <div class="result-title" id="resultTitle"></div>
+                <div class="result-description" id="resultDescription"></div>
+                <button onclick="restartTrivia()">Volver a empezar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+    {
+        question: "Cuando pensás en tu futuro, sentís que:",
+        image: "img/preg1.png",
+        options: [
+            { letter: "A", text: "Vas improvisando y dejando que fluya." },
+            { letter: "B", text: "Tenés una idea, pero sabés que puede cambiar." },
+            { letter: "C", text: "Ya lo tenés todo planeado." }
+        ]
+    },
+    {
+        question: "Tu domingo ideal es:",
+        image: "img/preg2.png",
+        options: [
+            { letter: "A", text: "Existir horizontalmente en el sillón." },
+            { letter: "B", text: "Ver qué pinta." },
+            { letter: "C", text: "Hacer la comida para toda la semana." }
+        ]
+    },
+    {
+        question: "¿Qué hacés cuando algo no sale como querés?",
+        image: "img/preg3.png",
+        options: [
+            { letter: "A", text: "Llorás con una playlist triste." },
+            { letter: "B", text: "Te molesta, pero lo pensás mejor después." },
+            { letter: "C", text: "Lo dejás pasar, total la vida sigue." }
+        ]
+    },
+    {
+        question: "Tu yo de hace cinco años te diría:",
+        image: "img/preg4.png",
+        options: [
+            { letter: "A", text: "\"¿Desde cuándo te gusta leer?\"" },
+            { letter: "B", text: "\"Mirá todo lo que lograste.\"" },
+            { letter: "C", text: "\"Por fin aprendiste a elegirte.\"" }
+        ]
+    },
+    {
+        question: "Cuando algo se termina, tu reacción es:",
+        image: "img/preg5.png",
+        options: [
+            { letter: "A", text: "Escribís un texto largo que nunca enviás." },
+            { letter: "B", text: "Lo aceptás con mezcla de tristeza y alivio." },
+            { letter: "C", text: "Te tomás el tiempo para sanar y dejarlo atrás." }
+        ]
+    },
+    {
+        question: "¿Qué te hace sentir que estás creciendo?",
+        image: "img/preg6.png",
+        options: [
+            { letter: "A", text: "Salir al boliche." },
+            { letter: "B", text: "Pagarle algo a alguien." },
+            { letter: "C", text: "Ver un dibujito de tu infancia." }
+        ]
+    },
+    {
+        question: "La madurez te suena a:",
+        image: "img/preg7.png",
+        options: [
+            { letter: "A", text: "Gente que ya no usa redes sociales." },
+            { letter: "B", text: "Conocerte a vos mismo al 100%." },
+            { letter: "C", text: "Tomar tus decisiones." }
+        ]
+    },
+    {
+        question: "Cuando ves una foto vieja tuya, pensás:",
+        image: "img/preg8.png",
+        options: [
+            { letter: "A", text: "¡Qué ganas de volver!" },
+            { letter: "B", text: "¡Qué ganas de abrazar a esa versión mía!" },
+            { letter: "C", text: "¿Por qué usaba eso?" }
+        ]
+    },
+    {
+        question: "La mayor lección que aprendiste hasta hoy es:",
+        image: "img/preg9.png",
+        options: [
+            { letter: "A", text: "Que dormir bien está subestimado." },
+            { letter: "B", text: "Que el cambio da miedo, pero más miedo da quedarse igual." },
+            { letter: "C", text: "Que soltar también es crecer." }
+        ]
+    },
+    {
+        question: "Lo que más te emociona de crecer es:",
+        image: "img/preg10.png",
+        options: [
+            { letter: "A", text: "Poder elegir con quién compartir el camino." },
+            { letter: "B", text: "Saber quién sos, aunque cambie." },
+            { letter: "C", text: "Entender que todo pasa." }
+        ]
+    },
+    {
+        question: "Cuando algo te sale mal, pensás:",
+        image: "img/preg11.png",
+        options: [
+            { letter: "A", text: "\"Mejor ni lo intento de nuevo.\"" },
+            { letter: "B", text: "\"Bueno, una más para la experiencia.\"" },
+            { letter: "C", text: "\"La tercera es la vencida.\"" }
+        ]
+    },
+    {
+        question: "Si pudieras hablar con tu versión más joven, le decís:",
+        image: "img/preg12.png",
+        options: [
+            { letter: "A", text: "\"Jugá más seguido.\"" },
+            { letter: "B", text: "\"Todo lo que te preocupa hoy, se acomoda.\"" },
+            { letter: "C", text: "\"Agradecé más, comparate menos.\"" }
+        ]
+    },
+    {
+        question: "¿Cómo describirías un día perfecto?",
+        image: "img/preg6-1.png",
+        options: [
+            { letter: "A", text: "Ver todo el día a mis amigos." },
+            { letter: "B", text: "Con tiempo para descansar y planear algo a la noche." },
+            { letter: "C", text: "Cumpliendo todo lo que me propuse, aunque quizá no quiera." }
+        ]
+    },
+    {
+        question: "¿Qué te hace sentir más nostalgia?",
+        image: "img/preg2-1.png",
+        options: [
+            { letter: "A", text: "Ver algo de la pandemia." },
+            { letter: "B", text: "Un recuerdo de 2010." },
+            { letter: "C", text: "Entender a mis papás, ahora que crecí" }
+        ]
+    },
+    {
+        question: "¿Qué significa para vos 'crecer'?",
+        image: "img/preg6.png",
+        options: [
+            { letter: "A", text: "Tener más responsabilidades." },
+            { letter: "B", text: "Aprender a soltar sin perder la esencia." },
+            { letter: "C", text: "Encontrar paz en quién soy." }
+        ]
+    }
+];
+
+
+        let currentQuestion = 0;
+        let answers = {};
+
+        function startTrivia() {
+            // Agregar clase fade-out al contenedor actual
+            const container = document.querySelector('.container');
+            container.classList.add('fade-out');
+
+            // Esperar a que termine la animación antes de cambiar las pantallas
+            setTimeout(() => {
+                document.getElementById('startScreen').classList.add('hidden');
+                document.getElementById('triviaScreen').classList.remove('hidden');
+                showQuestion();
+
+                // Quitar fade-out y agregar fade-in
+                container.classList.remove('fade-out');
+                container.classList.add('fade-in');
+
+                // Quitar fade-in después de la animación
+                setTimeout(() => {
+                    container.classList.remove('fade-in');
+                }, 500);
+            }, 300);
+        }
+
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('questionNumber').textContent = `Pregunta ${currentQuestion + 1} de ${questions.length}`;
+            document.getElementById('questionText').textContent = q.question;
+            document.getElementById('questionImage').src = q.image;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(option => {
+                const optionDiv = document.createElement('div');
+                optionDiv.className = 'option';
+                if (answers[currentQuestion] === option.letter) {
+                    optionDiv.classList.add('selected');
+                }
+                optionDiv.onclick = (event) => selectOption(option.letter, event); // Pasando 'event' para usar currentTarget
+                optionDiv.innerHTML = `
+                    <div class="option-letter">${option.letter}</div>
+                    <div class="option-text">${option.text}</div>
+                `;
+                optionsContainer.appendChild(optionDiv);
+            });
+
+            updateProgress();
+        }
+
+        function selectOption(letter, event) {
+            answers[currentQuestion] = letter;
+
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            event.currentTarget.classList.add('selected');
+
+            setTimeout(() => {
+                // Agregar fade-out a la pregunta actual
+                const questionContainer = document.querySelector('.question-container');
+                questionContainer.classList.add('fade-out-place');
+
+                setTimeout(() => {
+                    if (currentQuestion < questions.length - 1) {
+                        currentQuestion++;
+                        showQuestion();
+                    } else {
+                        showResult();
+                    }
+
+                    // Agregar fade-in a la nueva pregunta
+                    questionContainer.classList.remove('fade-out-place');
+                    questionContainer.classList.add('fade-in-place');
+
+                    // Quitar la clase después de la animación
+                    setTimeout(() => {
+                        questionContainer.classList.remove('fade-in-place');
+                    }, 300);
+                }, 200);
+            }, 400);
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / questions.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confettiContainer');
+            const colors = ['#667eea', '#764ba2', '#f093fb', '#4facfe', '#43e97b', '#fa709a', '#fee140', '#30cfd0'];
+            const confettiCount = 150;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+
+                const left = Math.random() * 100;
+                const animationDuration = 3 + Math.random() * 2;
+                const delay = Math.random() * 0.5;
+                const size = 5 + Math.random() * 10;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+
+                confetti.style.left = left + '%';
+                confetti.style.width = size + 'px';
+                confetti.style.height = size + 'px';
+                confetti.style.backgroundColor = color;
+                confetti.style.animationDuration = animationDuration + 's';
+                confetti.style.animationDelay = delay + 's';
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+
+                container.appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, (animationDuration + delay) * 1000);
+            }
+        }
+
+        function showResult() {
+            const counts = { A: 0, B: 0, C: 0 };
+            Object.values(answers).forEach(answer => {
+                counts[answer]++;
+            });
+
+            let resultType;
+            if (counts.A >= counts.B && counts.A >= counts.C) {
+                resultType = 'A';
+            } else if (counts.B >= counts.C) {
+                resultType = 'B';
+            } else {
+                resultType = 'C';
+            }
+
+            const results = {
+                A: {
+                    emoji: '🌟',
+                    title: 'Eterno Niño',
+                    description: 'Te cuesta soltar algunas etapas, pero tenés la magia de quien todavía se sorprende.'
+                },
+                B: {
+                    emoji: '🌱',
+                    title: 'Casi Adulto',
+                    description: 'Aprendiste que crecer no es dejar de ser vos, sino entenderte mejor.'
+                },
+                C: {
+                    emoji: '🌿',
+                    title: 'Modo Madurez',
+                    description: 'Vivís el cambio con calma, sabés lo que querés y, lo mejor, ya no necesitás correr para llegar.'
+                }
+            };
+
+            const result = results[resultType];
+            document.getElementById('resultEmoji').textContent = result.emoji;
+            document.getElementById('resultTitle').textContent = result.title;
+            document.getElementById('resultDescription').textContent = result.description;
+
+            document.getElementById('triviaScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.remove('hidden');
+
+            // ¡Lanzar confeti!
+            createConfetti();
+        }
+
+        function restartTrivia() {
+            // Agregar clase fade-out al contenedor actual
+            const container = document.querySelector('.container');
+            container.classList.add('fade-out');
+
+            // Esperar a que termine la animación antes de cambiar las pantallas
+            setTimeout(() => {
+                currentQuestion = 0;
+                answers = {};
+                document.getElementById('resultScreen').classList.add('hidden');
+                document.getElementById('triviaScreen').classList.add('hidden');
+                document.getElementById('startScreen').classList.remove('hidden');
+
+                // Quitar fade-out y agregar fade-in
+                container.classList.remove('fade-out');
+                container.classList.add('fade-in');
+
+                // Quitar fade-in después de la animación para que pueda usarse de nuevo
+                setTimeout(() => {
+                    container.classList.remove('fade-in');
+                }, 500);
+            }, 300);
+        }
+    </script>
+</body>
+
+</html>
